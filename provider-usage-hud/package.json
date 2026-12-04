@@ -1,0 +1,35 @@
+{
+  "name": "provider-usage-hud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A floating OpenCode Go usage HUD for OpenCode Desktop: rolling, weekly, and monthly percentages, reset times, and local goals.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xzy1595476074/opencode-plugins.git",
+    "directory": "provider-usage-hud"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.4"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.17",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-solid": "^2.11.10"
+  }
+}

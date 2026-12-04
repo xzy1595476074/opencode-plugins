@@ -1,0 +1,189 @@
+/*
+ * The rail is mounted once per active timeline. Its position and max height
+ * come from the timeline scroller's bounding box, so it follows the
+ * conversation when the side panel opens or the window resizes.
+ */
+
+.turn-rail-anchor {
+  display: none;
+}
+
+.turn-rail {
+  position: fixed;
+  z-index: 55;
+  width: 28px;
+  transform: translateY(-50%);
+  color: var(--v2-text-text-base, #111);
+  pointer-events: auto;
+  contain: layout;
+}
+
+.turn-rail__scroll {
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 6px 0;
+}
+
+.turn-rail__scroll--overflow {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 10px,
+    #000 calc(100% - 10px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+}
+
+.turn-rail__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.turn-rail__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.turn-rail__mark {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.turn-rail__mark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--v2-text-text-muted, #7b828f);
+  opacity: 0.45;
+  transform: translateY(-50%) scaleX(0.55);
+  transform-origin: right center;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.turn-rail__mark:hover::before,
+.turn-rail__mark:focus-visible::before {
+  opacity: 0.9;
+  transform: translateY(-50%) scaleX(0.9);
+}
+
+.turn-rail__mark--active::before {
+  background: var(--v2-text-text-base, #111);
+  opacity: 1;
+  transform: translateY(-50%) scaleX(1);
+}
+
+.turn-rail__mark--busy::before {
+  animation: turn-rail-pulse 1s ease-in-out infinite;
+}
+
+.turn-rail__mark:focus-visible {
+  outline: 1px solid var(--v2-border-border-focus);
+  outline-offset: -1px;
+}
+
+.turn-rail__loading {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--v2-text-text-muted);
+  transform: translateX(-50%);
+  animation: turn-rail-pulse 1s ease-in-out infinite;
+}
+
+.turn-rail__preview {
+  position: fixed;
+  z-index: 56;
+  width: min(320px, calc(100vw - 88px));
+  max-height: 148px;
+  overflow: hidden;
+  padding: 10px 12px;
+  border: 1px solid var(--v2-border-border-base, #ddd);
+  border-radius: 10px;
+  color: var(--v2-text-text-base, #111);
+  background: var(--v2-background-bg-base, #fff);
+  box-shadow: var(--v2-elevation-floating, 0 8px 24px rgb(0 0 0 / 18%));
+  pointer-events: none;
+  animation: turn-rail-preview-in 120ms ease-out;
+}
+
+.turn-rail__preview-title {
+  color: var(--v2-text-text-muted, #666);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.turn-rail__preview-prompt {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.turn-rail__preview-response {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--v2-text-text-muted, #666);
+  font-size: 12px;
+  line-height: 17px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@keyframes turn-rail-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes turn-rail-preview-in {
+  from {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-rail__mark::before,
+  .turn-rail__preview {
+    animation: none;
+    transition: none;
+  }
+
+  .turn-rail__mark--busy::before,
+  .turn-rail__loading {
+    animation: none;
+  }
+}
