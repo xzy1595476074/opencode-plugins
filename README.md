@@ -46,11 +46,15 @@ opencode plugin update
 cd provider-usage-hud
 npm ci
 npm run typecheck
-npm run build
+npm run compile
 ```
 
 `dist/gui-experimental.cjs` 会随仓库提交，确保从 GitHub 安装时 GUI 半部分
 已经存在，不依赖安装时的构建步骤。
+
+构建脚本名用 `compile`，不要改回 `build`：OpenCode 的 Git 插件安装器在
+Windows 上会把带有 `build`、`prepare`、`install`、`postinstall` 等脚本的
+包误判为需要二次构建，导致 `git dep preparation failed`。
 
 本地调试时，把子目录的绝对路径写进全局配置即可；日常使用 GitHub 版本时，
 请移除这些本地路径，避免同一插件加载两次。
@@ -70,7 +74,7 @@ npm run build
 ```text
 provider-usage-hud/   OpenCode Go 用量浮窗
 turn-rail/            会话轮次导航条
-.github/workflows/    typecheck 与 build CI
+.github/workflows/    typecheck 与 compile CI
 ```
 
 两个插件都使用 OpenCode 的 experimental GUI API，升级 OpenCode 后如有 UI 或

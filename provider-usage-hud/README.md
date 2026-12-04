@@ -163,7 +163,7 @@ immediately, run `/reload` or reopen the window.
 ```bash
 npm install
 npm run typecheck
-npm run build       # writes dist/gui-experimental.cjs
+npm run compile     # writes dist/gui-experimental.cjs
 npm run watch       # rebuild while editing; the desktop app reloads the GUI
 ```
 

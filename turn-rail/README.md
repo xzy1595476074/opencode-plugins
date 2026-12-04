@@ -49,7 +49,7 @@ opencode plugin add 'github:xzy1595476074/opencode-plugins#main::path:turn-rail'
 ```bash
 npm install
 npm run typecheck
-npm run build       # 生成 dist/gui-experimental.cjs
+npm run compile     # 生成 dist/gui-experimental.cjs
 npm run watch       # 边改边构建；OpenCode 会重新加载 GUI
 ```
 
